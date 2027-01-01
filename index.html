@@ -99,38 +99,40 @@
 <body>
   <main>
     <header>
-      <div class="pill">100 % hors-ligne · Zéro collecte de données</div>
+      <div class="pill">100 % hors-ligne par défaut · Zéro collecte de données</div>
       <h1>Politique de confidentialité — App Cash</h1>
-      <p>Dernière mise à jour : 31 décembre 2026 · Identifiant : <code>com.appcash.app_cash</code></p>
+      <p>Dernière mise à jour : 1er janvier 2027 · Identifiant : <code>com.appcash.app_cash</code></p>
     </header>
 
     <section>
       <h2>1. Résumé</h2>
       <p>
         <strong>App Cash</strong>, éditée par <strong>Souleymane Zie</strong>, est une application
-        de gestion budgétaire personnelle conçue pour fonctionner intégralement hors-ligne.
+        de gestion budgétaire personnelle conçue pour fonctionner localement par défaut.
         <strong>Nous ne collectons, ne transmettons, ne vendons et ne partageons aucune donnée personnelle.</strong>
+        Nous n'exploitons aucun serveur distant.
       </p>
     </section>
 
     <section>
-      <h2>2. Données collectées et serveurs distants</h2>
+      <h2>2. Données collectées, réseau et serveurs distants</h2>
       <ul>
-        <li>Aucun compte utilisateur ni inscription n'est demandé.</li>
+        <li>Aucun compte App Cash ni inscription n'est demandé.</li>
         <li>L'application ne contient <strong>aucune publicité</strong>, aucun outil d'analyse, aucun traceur et aucun SDK tiers de télémétrie.</li>
-        <li>L'application Android ne demande <strong>pas</strong> la permission <code>INTERNET</code> : vos données ne quittent jamais votre appareil de façon automatique.</li>
+        <li>Les permissions <code>INTERNET</code> et <code>ACCESS_NETWORK_STATE</code> sont utilisées <strong>exclusivement</strong> si vous activez volontairement la sauvegarde automatique sur votre propre compte Google Drive.</li>
+        <li>Sans activation de Google Drive, vos données ne quittent jamais votre appareil de façon automatique.</li>
       </ul>
     </section>
 
     <section>
       <h2>3. Stockage local et sauvegarde système</h2>
       <p>
-        Toutes les informations que vous saisissez (comptes, catégories, transactions, règles de
-        répartition, budgets, objectifs, dettes et prêts notés manuellement, préférences d'affichage)
-        sont enregistrées exclusivement dans une base SQLite locale sur votre appareil.
+        Toutes les informations que vous saisissez (comptes, portefeuilles, catégories, transactions,
+        limites, règles de répartition, budgets, objectifs, dettes et prêts notés manuellement, préférences
+        d'affichage) sont enregistrées dans une base SQLite locale sur votre appareil.
       </p>
       <p>
-        La sauvegarde cloud automatique et le transfert automatique d'appareil Android sont
+        La sauvegarde cloud implicite et le transfert automatique d'appareil Android restent
         désactivés (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code> et
         <code>dataExtractionRules</code>).
       </p>
@@ -146,29 +148,28 @@
     </section>
 
     <section>
-      <h2>5. Exportation et importation manuelles (JSON)</h2>
+      <h2>5. Sauvegarde Google Drive (optionnelle) et fichiers JSON</h2>
       <p>
-        Vous pouvez exporter ou restaurer vos données sous forme de fichier JSON uniquement par
-        action volontaire depuis l'écran <em>Plus → Sauvegarde</em> :
+        Vous pouvez protéger vos données de deux manières, uniquement par action volontaire depuis
+        <em>Plus → Sauvegarde</em> :
       </p>
       <ul>
-        <li>Le sélecteur de fichiers système vous permet de choisir librement où enregistrer ou avec quelle application partager le fichier.</li>
-        <li>Aucune permission large d'accès au stockage n'est demandée.</li>
-        <li><strong>Le code PIN et le réglage biométrique ne sont jamais inclus</strong> dans les fichiers exportés et ne sont jamais écrasés lors d'une restauration.</li>
-        <li>Si vous partagez volontairement un fichier exporté vers un service tiers (messagerie, cloud, e-mail), sa conservation relève de la politique de confidentialité de ce service.</li>
+        <li><strong>Sauvegarde automatique Google Drive</strong> : une seule sauvegarde à jour est enregistrée directement depuis votre appareil vers l'<strong>espace privé de l'application (<code>appDataFolder</code>)</strong> de votre propre compte Google Drive (invisible dans vos fichiers habituels). Les autorisations demandées (<code>drive.appdata</code> et <code>email</code>) ne donnent accès à aucun autre fichier de votre Drive et servent uniquement à stocker/restaurer cette sauvegarde et afficher votre adresse e-mail.</li>
+        <li><strong>Chiffrement de bout en bout optionnel</strong> : vous pouvez activer une protection par mot de passe (<code>AES-256-GCM</code> avec dérivation <code>PBKDF2-HMAC-SHA256</code>) avant l'envoi. Le mot de passe est protégé localement par le trousseau matériel Android (<code>AndroidKeyStore</code>) pour permettre les sauvegardes programmées, et n'est jamais transmis. Sans votre mot de passe, la restauration sur un autre téléphone est impossible.</li>
+        <li><strong>Exportation et importation manuelles (JSON)</strong> : le sélecteur de fichiers système vous permet d'enregistrer ou de partager une sauvegarde (sans aucune permission large d'accès au stockage).</li>
+        <li><strong>Le code PIN et le réglage biométrique ne sont jamais inclus</strong> dans les sauvegardes (locales ou Google Drive) et ne sont jamais écrasés lors d'une restauration.</li>
+        <li>Les sauvegardes enregistrées sur Google Drive ou partagées vers un service tiers relèvent de la politique de confidentialité du fournisseur choisi (Google LLC pour Google Drive).</li>
       </ul>
     </section>
 
     <section>
-      <h2>6. Suppression des données</h2>
+      <h2>6. Suppression des données et révocation d'accès</h2>
       <p>
-        Comme toutes les données résident uniquement sur votre appareil, vous pouvez supprimer
-        définitivement tout ou partie de vos informations à tout moment :
+        Vous gardez le contrôle total de vos informations à tout moment :
       </p>
       <ul>
-        <li>en supprimant des éléments directement dans l'application,</li>
-        <li>en effaçant les données de l'application dans les paramètres Android, ou</li>
-        <li>en désinstallant App Cash.</li>
+        <li><strong>Données locales</strong> : supprimez des éléments dans l'application, effacez les données d'App Cash dans les paramètres Android ou désinstallez l'application.</li>
+        <li><strong>Sauvegarde Google Drive</strong> : supprimez la sauvegarde distante et déconnectez votre compte depuis <em>Plus → Sauvegarde Google Drive</em> (ce qui révoque l'autorisation OAuth). Vous pouvez également gérer l'accès depuis les paramètres de sécurité de votre compte Google.</li>
       </ul>
     </section>
 
